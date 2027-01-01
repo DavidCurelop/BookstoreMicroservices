@@ -97,6 +97,8 @@ spec:
         ports:
         - containerPort: 5002
         envFrom:
+          - secretName: rds-secret
+            key: books-schema
         - secretRef: { name: ms-books-db }
         env:
         - { name: NODE_ENV, value: "production" }
