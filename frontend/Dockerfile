@@ -35,5 +35,5 @@ FROM ${NGINX_IMAGE}
 COPY --from=builder /app/dist /usr/share/nginx/html
 COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
 
-# Run Nginx in the foreground
-CMD ["nginx", "-g", "daemon off;"]
+# Run Nginx in the foreground as a non-root user
+CMD ["nginx", "-g", "daemon off;", "user nginx;"]
